@@ -1,0 +1,94 @@
+{% extends "layout.html" %} 
+{% block title %}Projects{% endblock %} 
+{% block content %}
+
+<style>
+  input[type="text"],
+  textarea,
+  input[type="file"] {
+    width: 320px;
+    padding: 10px;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  button {
+    padding: 10px 18px;
+    font-size: 15px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+  }
+
+   table th, table td {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+  }
+</style>
+
+<h2>Add New Project</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <label>Title:</label><br />
+  <input type="text" name="title" required /><br />
+
+  <label>Description:</label><br />
+  <textarea name="description"></textarea><br />
+
+  <label>Image:</label><br />
+  <input type="file" name="image" accept="image/*" /><br />
+
+  <button type="submit">Add Project</button>
+</form>
+
+<hr />
+
+<h3>Your Projects</h3>
+<table>
+  <tr>
+    <th>Image</th>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Date</th>
+    <th>Action</th>
+  </tr>
+
+  {% for p in projects %}
+  <tr>
+    <td>
+      {% if p.image_file %}
+      <img src="{{ url_for('static', filename='uploads/' + p.image_file) }}" width="100" />
+      {% else %}
+      No Image
+      {% endif %}
+    </td>
+
+    <td>{{ p.title }}</td>
+    <td>{{ p.description }}</td>
+    <td>{{ p.date_posted.strftime('%Y-%m-%d') }}</td>
+    <td>
+      <a href="{{ url_for('edit_project', id=p.id) }}">Edit</a> |
+      <a href="{{ url_for('delete_project', id=p.id) }}" onclick="return confirm('Delete?')">Delete</a>
+    </td>
+  </tr>
+  {% else %}
+  <tr>
+    <td colspan="5">No projects yet.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

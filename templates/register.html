@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+
+<style>
+    .form-container {
+        width: 450px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 14px;              
+        font-size: 18px;             
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 16px;              
+        font-size: 20px;
+        background-color: #2f6fed;   
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .btn-submit:hover {
+        background-color: #1f58d6;   
+    }
+
+    .form-footer {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .link-text {
+        color: #2f6fed;
+    }
+</style>
+
+<div class="form-container">
+    <h2 class="form-title">Create Your Account</h2>
+
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="username" class="form-label">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                class="form-input"
+                required
+                placeholder="Enter your username"
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                required
+                placeholder="Enter your email"
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                required
+                placeholder="Enter your password"
+            />
+        </div>
+
+        <button type="submit" class="btn-submit">Register</button>
+    </form>
+
+    <div class="form-footer">
+        <p>
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="link-text">Login here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

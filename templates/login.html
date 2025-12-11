@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<style>
+    .login-form {
+        margin-top: 20px;
+    }
+
+    .login-form input {
+        width: 300px;
+        padding: 12px;
+        font-size: 16px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #c6c6c6;
+    }
+
+    .login-form button {
+        padding: 12px 24px;
+        font-size: 18px;
+        background: #2d73ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .login-form button:hover {
+        background: #1d5de6;
+    }
+</style>
+
+<h2>Login</h2>
+
+<form method="POST" class="login-form">
+    <label>Email:</label><br />
+    <input type="email" name="email" required placeholder="Email" /><br />
+
+    <label>Password:</label><br />
+    <input type="password" name="password" required placeholder="Password" /><br />
+
+    <button type="submit">Login</button>
+</form>
+
+{% endblock %}

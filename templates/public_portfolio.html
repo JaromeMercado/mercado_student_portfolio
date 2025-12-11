@@ -1,0 +1,183 @@
+{% extends "layout.html" %}
+{% block title %}Public Portfolio{% endblock %}
+{% block content %}
+
+<style>
+  .portfolio-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .portfolio-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .project-form-section {
+    margin-bottom: 40px;
+  }
+
+  .project-form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+  }
+
+  textarea.form-input {
+    resize: vertical;
+  }
+
+  .btn-submit {
+    width: 350px;
+    padding: 14px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    display: block;        
+    margin: 0 auto;
+  }
+
+  .btn-submit:hover {
+    background-color: #0056b3;
+  }
+
+  .btn-link {
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+
+  .section-divider {
+    margin: 40px 0;
+  }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .project-card {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fafafa;
+    align-items: center;
+  }
+
+  .project-image img {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .project-details {
+    flex: 1;
+  }
+
+  .project-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .project-description {
+    margin: 5px 0;
+    color: #444;
+  }
+
+  .project-date {
+    font-size: 14px;
+    color: #666;
+  }
+
+  .project-actions {
+    font-size: 14px;
+  }
+</style>
+
+<div class="portfolio-container">
+  <h2 class="portfolio-title">
+    {{ current_user.username }}'s Public Portfolio
+  </h2>
+
+      <p>
+    <a href="{{ url_for('download_portfolio', username=user.username) }}" class="btn">
+      <p><strong>Course:</strong> {{ user.course or 'N/A' }}</p>
+  <p><strong>Bio:</strong> {{ user.bio or 'No bio provided' }}</p>
+      ⚡ Download PDF
+    </a>
+  </p>
+
+  <hr class="section-divider" />
+
+  <div class="existing-projects">
+    <h3 class="section-title">Your Projects</h3>
+
+    {% if projects %}
+    <div class="projects-list">
+      {% for p in projects %}
+      <div class="project-card">
+        <div class="project-image">
+          {% if p.image_file %}
+          <img
+            src="{{ url_for('static', filename='uploads/' + p.image_file) }}"
+            alt="{{ p.title }}"
+          />
+          {% else %}
+          <p>No Image</p>
+          {% endif %}
+        </div>
+
+        <div class="project-details">
+          <h4 class="project-title">{{ p.title }}</h4>
+          <p class="project-description">{{ p.description }}</p>
+          <p class="project-date">{{ p.date_posted.strftime('%Y-%m-%d') }}</p>
+        </div>
+
+        <div class="project-actions">
+          <a href="{{ url_for('edit_project', id=p.id) }}" class="btn-link">Edit</a>
+          |
+          <a
+            href="{{ url_for('delete_project', id=p.id) }}"
+            class="btn-link"
+            onclick="return confirm('Delete this project?')"
+            >Delete</a
+          >
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>No projects yet. Start adding your projects!</p>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
